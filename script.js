@@ -1,5 +1,5 @@
 /* KRON AUTO — Одноэкранное NFC/QR мини-приложение со шторками,
-   умным фильтром в Telegram Bot API и генератором персональных демо-ссылок. */
+   умным фильтром в Telegram Bot API, быстрой записью и встроенным генератором QR-кода. */
 
 (function () {
   'use strict';
@@ -56,6 +56,17 @@
     return cleaned ? 'tel:' + cleaned : 'tel:+78005553535';
   }
 
+  function buildPrefilledChatUrl(baseUrl, message) {
+    var clean = safeHttpUrl(baseUrl, DEFAULT_BRAND.tg);
+    try {
+      var u = new URL(clean);
+      u.searchParams.set('text', message);
+      return u.toString();
+    } catch (e) {
+      return clean;
+    }
+  }
+
   var toastTimer = null;
   function showToast(text) {
     var el = $('#toast');
@@ -88,6 +99,33 @@
         document.body.removeChild(ta);
       }
     });
+  }
+
+  function buildShareUrl(brandObj) {
+    var b = brandObj || state.brand;
+    var base = window.location.href.split('?')[0].split('#')[0];
+    if (!/^https?:\/\//i.test(base)) {
+      base = 'https://zetrenegade.github.io/nfc-autoservice/';
+    }
+    var url = new URL(base);
+    Object.keys(b).forEach(function (k) {
+      if (b[k] && b[k] !== DEFAULT_BRAND[k]) {
+        url.searchParams.set(k, b[k]);
+      }
+    });
+    return url.toString();
+  }
+
+  function renderQR() {
+    var box = $('#qrContainer');
+    if (!box || !window.QRGen) return;
+    var shareUrl = buildShareUrl(state.brand);
+    var svg = window.QRGen.toSVG(shareUrl, '#141312', '#F5F1E9');
+    if (svg) {
+      box.innerHTML = svg;
+    } else {
+      box.textContent = 'Ссылка слишком длинная для QR';
+    }
   }
 
   /* ---------- Загрузка состояния и URL-параметров ---------- */
@@ -125,6 +163,19 @@
     renderStats();
   }
 
+  /* ---------- Обновление ссылок быстрой записи ---------- */
+  function updateBookingLinks() {
+    var car = ($('#bookCarInput') ? $('#bookCarInput').value.trim() : '');
+    var b = state.brand;
+    $$('#bookList .book-item').forEach(function (link) {
+      var topic = link.getAttribute('data-topic') || 'Запись в сервис';
+      var msg = 'Здравствуйте! Хочу записаться в ' + b.name + ': ' + topic + '.';
+      if (car) msg += ' Авто / VIN: ' + car + '.';
+      msg += ' Подскажите ближайшие свободные окна.';
+      link.href = buildPrefilledChatUrl(b.tg, msg);
+    });
+  }
+
   /* ---------- Применение бренда на экран ---------- */
   function applyBrand() {
     var b = state.brand;
@@ -138,14 +189,12 @@
 
     $('#igLink').href = safeHttpUrl(b.ig, DEFAULT_BRAND.ig);
     $('#tgTopLink').href = safeHttpUrl(b.tg, DEFAULT_BRAND.tg);
-    $('#tgBookLink').href = safeHttpUrl(b.tg, DEFAULT_BRAND.tg);
     $('#tipsLink').href = safeHttpUrl(b.tips, DEFAULT_BRAND.tips);
     $('#routeLink').href = safeHttpUrl(b.ya, DEFAULT_BRAND.ya);
     $('#yandexLink').href = safeHttpUrl(b.ya, DEFAULT_BRAND.ya);
     $('#gisLink').href = safeHttpUrl(b.gis, DEFAULT_BRAND.gis);
     $('#phoneLink').href = normalizeTel(b.phone);
 
-    // Необязательный блок бонуса (по умолчанию пуст и скрыт)
     if (b.bonus && b.bonus.trim()) {
       $('#bonusText').textContent = b.bonus.trim();
       $('#bonusBox').hidden = false;
@@ -153,7 +202,6 @@
       $('#bonusBox').hidden = true;
     }
 
-    // Поля генератора демки
     $('#bName').value = b.name;
     $('#bRating').value = b.rating;
     $('#bAddr').value = b.addr;
@@ -168,6 +216,8 @@
     $('#bTips').value = b.tips;
     $('#bBonus').value = b.bonus;
 
+    updateBookingLinks();
+    renderQR();
     renderStats();
   }
 
@@ -211,6 +261,7 @@
       btn.classList.toggle('is-current', v === val);
     });
 
+    $('#posSheetTitle').textContent = 'Спасибо за\u00A0оценку';
     $('#branchNeg').hidden = val > 3;
     $('#branchPos').hidden = val <= 3;
     $('#branchSent').hidden = true;
@@ -249,6 +300,13 @@
       });
     });
 
+    // Право выбора для юридической чистоты и правил Яндекс/2ГИС
+    $('#goMapsAnyway').addEventListener('click', function () {
+      $('#posSheetTitle').textContent = 'Оставить отзыв на\u00A0картах';
+      $('#branchNeg').hidden = true;
+      $('#branchPos').hidden = false;
+    });
+
     $('#yandexLink').addEventListener('click', function () {
       state.stats.maps += 1;
       saveStats();
@@ -273,7 +331,7 @@
       'Оценка клиента: ' + score + ' из 5',
       'Причины: ' + (issues.length ? issues.join(', ') : 'не выбраны'),
       'Комментарий: ' + (comment || 'без текста'),
-      'Контакт / авто: ' + (contact || 'не указан'),
+      'Контакт / авто: ' + (contact || 'анонимно'),
       'Время: ' + formatTimeNow()
     ].join('\n');
   }
@@ -408,15 +466,18 @@
   }
 
   function initModals() {
-    var priceSheet = $('#priceSheet');
+    var bookingSheet = $('#bookingSheet');
     var ownerSheet = $('#ownerSheet');
     wireSheet(fbSheet);
-    wireSheet(priceSheet);
+    wireSheet(bookingSheet);
     wireSheet(ownerSheet);
 
-    $('#openPriceBtn').addEventListener('click', function () {
-      priceSheet.showModal();
+    $('#openBookingBtn').addEventListener('click', function () {
+      updateBookingLinks();
+      bookingSheet.showModal();
     });
+
+    $('#bookCarInput').addEventListener('input', updateBookingLinks);
 
     function switchTab(name) {
       $$('#ownerSheet .tab').forEach(function (t) {
@@ -425,6 +486,7 @@
       $$('#ownerSheet .tabpanel').forEach(function (p) {
         p.hidden = p.getAttribute('data-panel') !== name;
       });
+      if (name === 'brand') renderQR();
     }
 
     function openOwner(tabName) {
@@ -497,16 +559,9 @@
       try { localStorage.setItem(STORAGE_BRAND, JSON.stringify(next)); } catch (err) {}
       applyBrand();
 
-      var url = new URL(window.location.href.split('?')[0]);
-      Object.keys(next).forEach(function (k) {
-        if (next[k] && next[k] !== DEFAULT_BRAND[k]) {
-          url.searchParams.set(k, next[k]);
-        }
-      });
-      var shareUrl = url.toString();
-
+      var shareUrl = buildShareUrl(next);
       copyText(shareUrl).then(function () {
-        showStatus(brandStatus, 'Применено! Персональная ссылка скопирована — можно отправлять в WhatsApp или Telegram.');
+        showStatus(brandStatus, 'Применено! Ссылка скопирована в буфер, а QR-код ниже уже обновлён.');
       }).catch(function () {
         showStatus(brandStatus, 'Применено. Ссылка: ' + shareUrl);
       });
@@ -520,6 +575,23 @@
       }
       applyBrand();
       showStatus(brandStatus, 'Возвращены демо-данные KRON AUTO.');
+    });
+
+    $('#downloadQrBtn').addEventListener('click', function () {
+      if (!window.QRGen) return;
+      var shareUrl = buildShareUrl(state.brand);
+      var svg = window.QRGen.toSVG(shareUrl, '#141312', '#FFFFFF');
+      if (!svg) return;
+      var blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      var dlUrl = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var slug = state.brand.name.toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '-').replace(/^-|-$/g, '') || 'service';
+      a.href = dlUrl;
+      a.download = 'qr-' + slug + '.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(dlUrl); }, 1000);
     });
 
     var reportStatus = $('#reportStatus');

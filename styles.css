@@ -884,10 +884,262 @@ button, input, textarea {
   color: var(--gold-hi);
 }
 
+.legal-note {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(245, 241, 233, .44);
+  text-align: center;
+}
+
+.quiet-link {
+  margin: 2px auto 0;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: rgba(245, 241, 233, .52);
+  font-size: 12.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 180ms var(--e);
+}
+
+@media (hover: hover) {
+  .quiet-link:hover {
+    color: var(--gold);
+  }
+}
+
+/* ---------- Деликатные бренд-кнопки Яндекс.Карт (рубин) и 2ГИС (изумруд) ---------- */
 .map-stack {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.map-cta {
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid transparent;
+  transition: background-color 180ms var(--e), border-color 180ms var(--e), transform 150ms ease-out;
+}
+
+.map-cta:active {
+  transform: scale(.97);
+}
+
+.map-cta--yandex {
+  background: rgba(216, 76, 62, .13);
+  border-color: rgba(216, 76, 62, .34);
+  color: var(--cream);
+}
+
+.map-cta--gis {
+  background: rgba(76, 174, 108, .13);
+  border-color: rgba(76, 174, 108, .34);
+  color: var(--cream);
+}
+
+.map-cta__badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #FFFBF6;
+}
+
+.map-cta__badge--yandex {
+  background: #CE4B3E;
+}
+
+.map-cta__badge--gis {
+  background: #439E61;
+}
+
+.map-cta__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.map-cta__text strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.map-cta__text span {
+  font-size: 12.5px;
+  color: rgba(245, 241, 233, .62);
+}
+
+.map-cta__arr {
+  color: rgba(245, 241, 233, .6);
+  transition: transform 200ms var(--e), color 180ms var(--e);
+}
+
+@media (hover: hover) {
+  .map-cta--yandex:hover {
+    background: rgba(216, 76, 62, .22);
+    border-color: rgba(216, 76, 62, .56);
+  }
+  .map-cta--gis:hover {
+    background: rgba(76, 174, 108, .22);
+    border-color: rgba(76, 174, 108, .56);
+  }
+  .map-cta:hover .map-cta__arr {
+    color: var(--cream);
+    transform: translate(2px, -2px);
+  }
+}
+
+/* ---------- Шторка «Быстрая запись» ---------- */
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.book-item {
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 15px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text);
+  transition: background-color 180ms var(--e), border-color 180ms var(--e), transform 150ms ease-out;
+}
+
+.book-item:active {
+  transform: scale(.97);
+}
+
+.book-item__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.book-item__text strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.book-item__text span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.book-item .ico {
+  color: var(--gold);
+  transition: transform 200ms var(--e);
+}
+
+@media (hover: hover) {
+  .book-item:hover {
+    background: var(--surface-2);
+    border-color: var(--border-gold);
+  }
+  .book-item:hover .ico {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* ---------- Встроенный QR-код в генераторе демки ---------- */
+.qr-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border-gold);
+}
+
+.qr-card__box {
+  width: 118px;
+  height: 118px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--cream);
+  padding: 4px;
+}
+
+.qr-card__box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qr-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.qr-card__title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.qr-card__sub {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.qr-dl-btn {
+  align-self: flex-start;
+  margin-top: 2px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  background: var(--gold-soft);
+  color: var(--gold-hi);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms var(--e), transform 150ms ease-out;
+}
+
+.qr-dl-btn:active {
+  transform: scale(.96);
+}
+
+@media (hover: hover) {
+  .qr-dl-btn:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+.maker-note {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: rgba(245, 241, 233, .36);
+  text-align: center;
 }
 
 .bonus-box {
@@ -1132,6 +1384,13 @@ button, input, textarea {
   .pill {
     padding: 0 11px;
     font-size: 13px;
+  }
+  .qr-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .qr-dl-btn {
+    align-self: center;
   }
 }
 

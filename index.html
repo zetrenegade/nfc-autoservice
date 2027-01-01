@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KRON AUTO — сервисная карта</title>
-<meta name="description" content="Быстрая оценка визита, гостевой Wi-Fi в одно касание, прайс, запись и прямая связь с автосервисом.">
+<meta name="description" content="Быстрая оценка визита, гостевой Wi-Fi в одно касание, быстрая запись в чат и прямая связь с автосервисом.">
 <meta name="theme-color" content="#121110">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,7 @@
               <path d="M7.7 14.4l9.8-6.4"/>
             </svg>
           </a>
-          <button class="glass-circle glass-circle--cfg" type="button" id="openOwnerBtn" aria-label="Настройки владельца и генератор демки" title="Панель владельца / Telegram">
+          <button class="glass-circle glass-circle--cfg" type="button" id="openOwnerBtn" aria-label="Настройки владельца и генератор демки" title="Панель владельца / Telegram / QR">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 8h16M4 16h16"/>
               <circle cx="9" cy="8" r="2.2"/>
@@ -89,7 +89,7 @@
         </div>
       </div>
 
-      <!-- 2. ДВЕ BENTO-ПЛИТКИ: WI-FI (кремовая) И ПРАЙС/ЗАПИСЬ (тёплый титан) -->
+      <!-- 2. ДВЕ BENTO-ПЛИТКИ: WI-FI (кремовая) И БЫСТРАЯ ЗАПИСЬ (тёплый титан) -->
       <div class="bento">
         <button class="tile tile--cream" type="button" id="wifiTile" aria-label="Скопировать пароль от гостевого Wi-Fi">
           <div class="tile__top">
@@ -110,19 +110,20 @@
           </div>
         </button>
 
-        <button class="tile tile--dark" type="button" id="openPriceBtn" aria-label="Открыть прайс-лист и запись">
+        <button class="tile tile--dark" type="button" id="openBookingBtn" aria-label="Открыть быструю запись в сервис">
           <div class="tile__top">
             <span class="tile__ico tile__ico--gold" aria-hidden="true">
               <svg class="ico" viewBox="0 0 24 24">
-                <rect x="5" y="4" width="14" height="16" rx="2.5"/>
-                <path d="M9 9h6M9 13h6M9 17h4"/>
+                <rect x="4" y="5" width="16" height="15" rx="3"/>
+                <path d="M8 3v4M16 3v4M4 10h16"/>
+                <path d="M9.5 14.5l2 2 3.5-3.5"/>
               </svg>
             </span>
             <svg class="tile__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </div>
           <div class="tile__bottom">
-            <strong class="tile__title">Прайс и&nbsp;запись</strong>
-            <span class="tile__sub">ТО и&nbsp;диагностика</span>
+            <strong class="tile__title">Быстрая запись</strong>
+            <span class="tile__sub">Ответим за&nbsp;5&nbsp;минут</span>
           </div>
         </button>
       </div>
@@ -162,7 +163,7 @@
   </main>
 </div>
 
-<!-- ШТОРКА 1: УМНЫЙ ФИЛЬТР (1–3 -> Telegram руководителю / 4–5 -> Карты) -->
+<!-- ШТОРКА 1: УМНЫЙ ФИЛЬТР (1–3 -> Telegram руководителю + право выбора / 4–5 -> Яндекс.Карты и 2ГИС) -->
 <dialog class="sheet" id="feedbackSheet" aria-labelledby="fbSheetTitle">
   <div class="sheet__handle" aria-hidden="true"></div>
 
@@ -183,7 +184,7 @@
   <!-- Ветка A: 1–3 звезды -->
   <div class="sheet__body" id="branchNeg" hidden>
     <h2 class="sheet__title" id="fbSheetTitle">Что пошло не&nbsp;так?</h2>
-    <p class="sheet__desc">Сообщение сразу уйдёт лично руководителю сервиса в&nbsp;Telegram — мы&nbsp;разберёмся и&nbsp;исправим недочёт.</p>
+    <p class="sheet__desc">Напишите напрямую руководителю сервиса в&nbsp;Telegram — мы&nbsp;разберём ситуацию и&nbsp;исправим недочёт.</p>
 
     <form class="form" id="negForm" novalidate>
       <div class="chips" id="issueChips">
@@ -203,7 +204,10 @@
       <button class="cta cta--gold" type="submit" id="negSubmit">
         <span id="negSubmitLabel">Отправить руководителю</span>
       </button>
-      <p class="sheet__note">Конфиденциально / Приходит директору в&nbsp;Telegram за&nbsp;секунду</p>
+
+      <p class="legal-note">Поле контакта необязательно. Указывая телефон, вы&nbsp;соглашаетесь на&nbsp;его обработку для обратной связи (152-ФЗ).</p>
+
+      <button class="quiet-link" type="button" id="goMapsAnyway">Или оставить публичный отзыв на&nbsp;картах</button>
     </form>
   </div>
 
@@ -229,19 +233,37 @@
     </div>
   </div>
 
-  <!-- Ветка B: 4–5 звёзд -->
+  <!-- Ветка B: 4–5 звёзд (деликатные акценты Яндекс.Карт и 2ГИС) -->
   <div class="sheet__body" id="branchPos" hidden>
-    <h2 class="sheet__title">Спасибо за&nbsp;оценку</h2>
+    <h2 class="sheet__title" id="posSheetTitle">Спасибо за&nbsp;оценку</h2>
     <p class="sheet__desc">Пара честных слов на&nbsp;карте помогает другим водителям выбрать проверенный сервис. Выберите удобную площадку:</p>
 
     <div class="map-stack">
-      <a class="cta cta--gold" id="yandexLink" href="https://yandex.ru/maps/" target="_blank" rel="noopener noreferrer">
-        <span>Оставить отзыв на&nbsp;Яндекс.Картах</span>
-        <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      <a class="map-cta map-cta--yandex" id="yandexLink" href="https://yandex.ru/maps/" target="_blank" rel="noopener noreferrer">
+        <span class="map-cta__badge map-cta__badge--yandex" aria-hidden="true">
+          <svg class="ico ico--sm" viewBox="0 0 24 24">
+            <path d="M12 21s6.5-5.8 6.5-11a6.5 6.5 0 1 0-13 0c0 5.2 6.5 11 6.5 11z"/>
+            <circle cx="12" cy="10" r="2.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="map-cta__text">
+          <strong>Яндекс.Карты</strong>
+          <span>Открыть страницу отзывов</span>
+        </span>
+        <svg class="ico ico--sm map-cta__arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
       </a>
-      <a class="cta cta--cream" id="gisLink" href="https://2gis.ru/" target="_blank" rel="noopener noreferrer">
-        <span>Оставить отзыв в&nbsp;2ГИС</span>
-        <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+
+      <a class="map-cta map-cta--gis" id="gisLink" href="https://2gis.ru/" target="_blank" rel="noopener noreferrer">
+        <span class="map-cta__badge map-cta__badge--gis" aria-hidden="true">
+          <svg class="ico ico--sm" viewBox="0 0 24 24">
+            <path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2v-13zM9 4.5v13M15 6.5v13"/>
+          </svg>
+        </span>
+        <span class="map-cta__text">
+          <strong>2ГИС</strong>
+          <span>Открыть страницу отзывов</span>
+        </span>
+        <svg class="ico ico--sm map-cta__arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
       </a>
     </div>
 
@@ -253,33 +275,59 @@
   </div>
 </dialog>
 
-<!-- ШТОРКА 2: ПРАЙС-ЛИСТ И ЗАПИСЬ -->
-<dialog class="sheet" id="priceSheet" aria-labelledby="priceTitle">
+<!-- ШТОРКА 2: БЫСТРАЯ ЗАПИСЬ (4 готовых сценария в чат сервиса, без выдуманных цен) -->
+<dialog class="sheet" id="bookingSheet" aria-labelledby="bookingTitle">
   <div class="sheet__handle" aria-hidden="true"></div>
   <div class="sheet__head">
-    <h2 class="sheet__title sheet__title--sm" id="priceTitle">Прайс и&nbsp;запись</h2>
-    <button class="close-btn" type="button" data-close aria-label="Закрыть прайс">
+    <h2 class="sheet__title sheet__title--sm" id="bookingTitle">Быстрая запись</h2>
+    <button class="close-btn" type="button" data-close aria-label="Закрыть запись">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
   <div class="sheet__body">
-    <ul class="price-list">
-      <li><span>Компьютерная диагностика OBD-II</span><b>1&nbsp;500&nbsp;₽</b></li>
-      <li><span>Плановое ТО (масло + 3 фильтра)</span><b>от&nbsp;3&nbsp;200&nbsp;₽</b></li>
-      <li><span>Диагностика ходовой на&nbsp;подъёмнике</span><b>1&nbsp;200&nbsp;₽</b></li>
-      <li><span>Замена тормозных колодок (ось)</span><b>от&nbsp;2&nbsp;000&nbsp;₽</b></li>
-      <li><span>Сход-развал 3D (две оси)</span><b>3&nbsp;500&nbsp;₽</b></li>
-      <li><span>Сезонный шиномонтаж R16–R20</span><b>от&nbsp;2&nbsp;800&nbsp;₽</b></li>
-    </ul>
-    <a class="cta cta--gold" id="tgBookLink" href="https://t.me/telegram" target="_blank" rel="noopener noreferrer">
-      <span>Записаться в&nbsp;Telegram</span>
-      <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-    </a>
-    <p class="sheet__note">Точный расчёт с&nbsp;учётом запчастей мастер назовёт в&nbsp;чате за&nbsp;5&nbsp;минут</p>
+    <p class="sheet__desc">Выберите тему — откроется чат с&nbsp;мастером-приёмщиком с&nbsp;уже готовым сообщением.</p>
+
+    <input class="field-input" id="bookCarInput" type="text" placeholder="Марка авто или VIN (необязательно)">
+
+    <div class="book-list" id="bookList">
+      <a class="book-item" data-topic="Плановое ТО (масло и фильтры)" href="https://t.me/telegram" target="_blank" rel="noopener noreferrer">
+        <span class="book-item__text">
+          <strong>Плановое ТО</strong>
+          <span>Замена масла, фильтров и&nbsp;проверка жидкостей</span>
+        </span>
+        <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+
+      <a class="book-item" data-topic="Диагностика (стук, ошибка или проверка ходовой)" href="https://t.me/telegram" target="_blank" rel="noopener noreferrer">
+        <span class="book-item__text">
+          <strong>Диагностика и&nbsp;ходовая</strong>
+          <span>Проверка ошибок, подвески или постороннего шума</span>
+        </span>
+        <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+
+      <a class="book-item" data-topic="Шиномонтаж или сход-развал" href="https://t.me/telegram" target="_blank" rel="noopener noreferrer">
+        <span class="book-item__text">
+          <strong>Шиномонтаж / сход-развал</strong>
+          <span>Сезонная переобувка, балансировка, углы колёс</span>
+        </span>
+        <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+
+      <a class="book-item" data-topic="Расчёт стоимости ремонта и запчастей" href="https://t.me/telegram" target="_blank" rel="noopener noreferrer">
+        <span class="book-item__text">
+          <strong>Расчёт ремонта по&nbsp;VIN</strong>
+          <span>Подберём запчасти и&nbsp;назовём точную цену в&nbsp;чате</span>
+        </span>
+        <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+
+    <p class="sheet__note">Мастер-приёмщик отвечает в&nbsp;чате в&nbsp;рабочие часы</p>
   </div>
 </dialog>
 
-<!-- ШТОРКА 3: ПАНЕЛЬ ВЛАДЕЛЬЦА (Telegram + Генератор демо-ссылок + Отчёт) -->
+<!-- ШТОРКА 3: ПАНЕЛЬ ВЛАДЕЛЬЦА (Telegram + Генератор демки и QR-кода + Отчёт) -->
 <dialog class="sheet sheet--wide" id="ownerSheet" aria-labelledby="ownerTitle">
   <div class="sheet__handle" aria-hidden="true"></div>
   <div class="sheet__head">
@@ -291,7 +339,7 @@
 
   <div class="tabs" role="tablist" aria-label="Вкладки настроек">
     <button class="tab" type="button" role="tab" aria-selected="true" data-tab="tg">Telegram-бот</button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="brand">Демка под сервис</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="brand">Демка и&nbsp;QR</button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-tab="report">Отчёт</button>
   </div>
 
@@ -322,9 +370,10 @@
       </details>
     </div>
 
-    <!-- Вкладка 2: Генератор демки под любой сервис -->
+    <!-- Вкладка 2: Генератор демки + живой QR-код -->
     <div class="tabpanel" data-panel="brand" hidden>
-      <p class="sheet__desc">Подставьте данные любого реального автосервиса из&nbsp;2ГИС — карточка мгновенно обновится, а&nbsp;персональная ссылка скопируется для отправки в&nbsp;WhatsApp или Telegram.</p>
+      <p class="sheet__desc">Подставьте данные любого реального автосервиса из&nbsp;2ГИС — карточка обновится, а&nbsp;внизу сразу сгенерируется персональная ссылка и&nbsp;QR-код (можно показать владельцу на&nbsp;встрече или скачать для печати на&nbsp;табличку).</p>
+
       <form class="form" id="brandForm">
         <div class="grid-2">
           <label class="flabel">Название сервиса
@@ -359,8 +408,8 @@
           </label>
         </div>
         <div class="grid-2">
-          <label class="flabel">Telegram (ссылка)
-            <input class="field-input" id="bTg" type="url" placeholder="https://t.me/...">
+          <label class="flabel">Чат записи (Telegram / WhatsApp)
+            <input class="field-input" id="bTg" type="url" placeholder="https://t.me/... или https://wa.me/...">
           </label>
           <label class="flabel">Instagram (ссылка)
             <input class="field-input" id="bIg" type="url" placeholder="https://instagram.com/...">
@@ -379,11 +428,22 @@
         </label>
 
         <p class="cfg-status" id="brandStatus" role="status" aria-live="polite" hidden></p>
+
         <div class="sheet__row">
           <button class="cta cta--gold" type="submit">Применить и&nbsp;скопировать</button>
           <button class="cta cta--dark" type="button" id="resetBrandBtn">Сбросить</button>
         </div>
       </form>
+
+      <!-- Живой QR-код текущей персональной ссылки -->
+      <div class="qr-card" id="qrCard">
+        <div class="qr-card__box" id="qrContainer" aria-label="QR-код персональной ссылки"></div>
+        <div class="qr-card__info">
+          <strong class="qr-card__title">QR-код для показа и&nbsp;печати</strong>
+          <p class="qr-card__sub">Владелец наводит камеру на&nbsp;ваш экран — и&nbsp;открывает карточку со&nbsp;своим сервисом.</p>
+          <button class="qr-dl-btn" type="button" id="downloadQrBtn">Скачать QR (SVG)</button>
+        </div>
+      </div>
     </div>
 
     <!-- Вкладка 3: Живой отчёт владельца -->
@@ -405,9 +465,13 @@
         <button class="cta cta--dark" type="button" id="resetStatsBtn">Обнулить</button>
       </div>
     </div>
+
+    <!-- Скромная пометка внизу панели настроек (не мешает гостям на главном экране) -->
+    <p class="maker-note" id="makerNote">Цифровая NFC / QR-карта сервиса</p>
   </div>
 </dialog>
 
+<script src="qr.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
