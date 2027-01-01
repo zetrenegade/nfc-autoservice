@@ -19,7 +19,8 @@
 
     <!-- ВЕРХНЯЯ ФОТО-ШАПКА С СТЕКЛЯННЫМИ ПИЛЮЛЯМИ -->
     <header class="hero">
-      <img class="hero__img" src="assets/hero-car.jpg" alt="Студийное фото автомобиля в тёплом свете" fetchpriority="high">
+      <img class="hero__img" id="heroImg" src="assets/hero-car.jpg" alt="Обложка сервиса" fetchpriority="high">
+      <div class="hero__art" id="heroArt" aria-hidden="true" hidden></div>
       <div class="hero__fade" aria-hidden="true"></div>
 
       <div class="hero__top">
@@ -122,8 +123,8 @@
             <svg class="tile__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </div>
           <div class="tile__bottom">
-            <strong class="tile__title">Быстрая запись</strong>
-            <span class="tile__sub">Ответим за&nbsp;5&nbsp;минут</span>
+            <strong class="tile__title" id="bookingTileTitle">Быстрая запись</strong>
+            <span class="tile__sub" id="bookingTileSub">Ответим за&nbsp;5&nbsp;минут</span>
           </div>
         </button>
       </div>
@@ -375,6 +376,27 @@
       <p class="sheet__desc">Подставьте данные любого реального автосервиса из&nbsp;2ГИС — карточка обновится, а&nbsp;внизу сразу сгенерируется персональная ссылка и&nbsp;QR-код (можно показать владельцу на&nbsp;встрече или скачать для печати на&nbsp;табличку).</p>
 
       <form class="form" id="brandForm">
+        <div class="grid-2">
+          <label class="flabel">Ниша заведения
+            <select class="field-input field-select" id="bNiche">
+              <option value="auto">Автосервис / Детейлинг</option>
+              <option value="flowers">Цветочный магазин</option>
+              <option value="barber">Барбершоп / Салон</option>
+              <option value="dental">Стоматология / Клиника</option>
+              <option value="cafe">Кофейня / Кафе</option>
+              <option value="general">Универсальная</option>
+            </select>
+          </label>
+          <div class="flabel">Цвет акцента
+            <div class="swatches" id="accentSwatches" role="radiogroup" aria-label="Цвет акцента">
+              <button class="swatch" type="button" data-accent="#E2C185" title="Шампань" aria-label="Шампань"></button>
+              <button class="swatch" type="button" data-accent="#E3A5A8" title="Пыльная роза" aria-label="Пыльная роза"></button>
+              <button class="swatch" type="button" data-accent="#9BC48B" title="Мягкий шалфей" aria-label="Мягкий шалфей"></button>
+              <button class="swatch" type="button" data-accent="#8FB8E8" title="Сапфир" aria-label="Сапфир"></button>
+              <button class="swatch" type="button" data-accent="#E89B5B" title="Тёплый янтарь" aria-label="Тёплый янтарь"></button>
+            </div>
+          </div>
+        </div>
         <div class="grid-2">
           <label class="flabel">Название сервиса
             <input class="field-input" id="bName" type="text" placeholder="KRON AUTO">

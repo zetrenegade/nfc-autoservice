@@ -1,14 +1,163 @@
-/* KRON AUTO — Одноэкранное NFC/QR мини-приложение со шторками,
+/* KRON AUTO — Мультинишевое одноэкранное NFC/QR мини-приложение со шторками,
    умным фильтром в Telegram Bot API, быстрой записью и встроенным генератором QR-кода. */
 
 (function () {
   'use strict';
 
   var STORAGE_TG = 'kron_nfc_tg_cfg_v1';
-  var STORAGE_BRAND = 'kron_nfc_brand_v3';
+  var STORAGE_BRAND = 'kron_nfc_brand_v4';
   var STORAGE_STATS = 'kron_nfc_stats_v1';
 
+  var NICHES = {
+    auto: {
+      defaultAccent: '#E2C185',
+      useCarPhoto: true,
+      tileTitle: 'Быстрая запись',
+      tileSub: 'Ответим за\u00A05\u00A0минут',
+      bookingTitle: 'Быстрая запись',
+      bookingPlaceholder: 'Марка авто или VIN (необязательно)',
+      bookingNote: 'Приёмщик отвечает ежедневно с\u00A009:00 до\u00A021:00',
+      negContactPlaceholder: 'Телефон или госномер (необязательно)',
+      negChips: [
+        'Задержали выдачу',
+        'Качество работ',
+        'Цена не\u00A0совпала',
+        'Общение приёмщика',
+        'Чистота в\u00A0салоне',
+        'Долгое ожидание'
+      ],
+      bookingItems: [
+        { topic: 'Плановое ТО (масло и фильтры)', title: 'Плановое ТО', sub: 'Замена масла, фильтров и\u00A0проверка жидкостей' },
+        { topic: 'Диагностика (стук, ошибка или проверка ходовой)', title: 'Диагностика и\u00A0ходовая', sub: 'Проверка ошибок, подвески или постороннего шума' },
+        { topic: 'Шиномонтаж или сход-развал', title: 'Шиномонтаж / сход-развал', sub: 'Сезонная переобувка, балансировка, углы колёс' },
+        { topic: 'Расчёт стоимости ремонта и запчастей', title: 'Расчёт ремонта по\u00A0VIN', sub: 'Подберём запчасти и\u00A0назовём точную цену в\u00A0чате' }
+      ]
+    },
+    flowers: {
+      defaultAccent: '#E3A5A8',
+      useCarPhoto: false,
+      tileTitle: 'Заказать букет',
+      tileSub: 'Фото перед доставкой',
+      bookingTitle: 'Заказ букета',
+      bookingPlaceholder: 'Повод, бюджет или время доставки (необязательно)',
+      bookingNote: 'Флорист отвечает в\u00A0рабочие часы, обычно за\u00A05\u00A0минут',
+      negContactPlaceholder: 'Телефон или номер заказа (необязательно)',
+      negChips: [
+        'Свежесть цветов',
+        'Сборка букета',
+        'Задержка доставки',
+        'Общение флориста',
+        'Не\u00A0совпало с\u00A0фото',
+        'Цена выше ожидания'
+      ],
+      bookingItems: [
+        { topic: 'Собрать букет под мой бюджет', title: 'Букет под бюджет', sub: 'Подберём свежие цветы и\u00A0пришлём фото перед отправкой' },
+        { topic: 'Доставка букета сегодня', title: 'Доставка сегодня', sub: 'Укажите адрес и\u00A0время — привезём бережно' },
+        { topic: 'Композиция в коробке или корзине', title: 'Композиция в\u00A0коробке', sub: 'Для подарка, дня рождения или мероприятия' },
+        { topic: 'Что свежее сегодня в наличии', title: 'Свежая поставка дня', sub: 'Флорист покажет, какие цветы есть прямо сейчас' }
+      ]
+    },
+    barber: {
+      defaultAccent: '#E89B5B',
+      useCarPhoto: false,
+      tileTitle: 'Быстрая запись',
+      tileSub: 'Подберём окно сегодня',
+      bookingTitle: 'Запись к\u00A0мастеру',
+      bookingPlaceholder: 'Имя мастера или удобный день (необязательно)',
+      bookingNote: 'Администратор подтвердит время в\u00A0течение 10\u00A0минут',
+      negContactPlaceholder: 'Телефон для связи (необязательно)',
+      negChips: [
+        'Результат работы',
+        'Ожидание мастера',
+        'Общение на\u00A0ресепшене',
+        'Цена не\u00A0совпала',
+        'Чистота и\u00A0комфорт',
+        'Перенесли запись'
+      ],
+      bookingItems: [
+        { topic: 'Стрижка и укладка', title: 'Стрижка', sub: 'Подберём удобное окно к\u00A0мастеру' },
+        { topic: 'Оформление бороды / уход', title: 'Борода и\u00A0уход', sub: 'Моделирование, тонирование или комплексный уход' },
+        { topic: 'Окрашивание или маникюр', title: 'Окрашивание / ногти', sub: 'Уточним длительность и\u00A0подберём дату' },
+        { topic: 'Подобрать мастера и услугу', title: 'Подобрать мастера', sub: 'Напишите пожелания — посоветуем специалиста' }
+      ]
+    },
+    dental: {
+      defaultAccent: '#8FB8E8',
+      useCarPhoto: false,
+      tileTitle: 'Запись на\u00A0приём',
+      tileSub: 'Ответим за\u00A05\u00A0минут',
+      bookingTitle: 'Запись в\u00A0клинику',
+      bookingPlaceholder: 'Удобный день или короткий вопрос врачу',
+      bookingNote: 'Администратор клиники ответит в\u00A0рабочие часы',
+      negContactPlaceholder: 'Телефон для связи (необязательно)',
+      negChips: [
+        'Ожидание приёма',
+        'Общение врача',
+        'Работа ресепшена',
+        'Цена выше плана',
+        'Дискомфорт на\u00A0приёме',
+        'Сложно записаться'
+      ],
+      bookingItems: [
+        { topic: 'Первичная консультация и осмотр', title: 'Консультация врача', sub: 'Осмотр и\u00A0понятный план лечения без лишнего' },
+        { topic: 'Профессиональная гигиена и чистка', title: 'Профгигиена и\u00A0чистка', sub: 'Ультразвук, AirFlow и\u00A0полировка эмали' },
+        { topic: 'Острая боль — нужен срочный приём', title: 'Острая боль / срочно', sub: 'Постараемся найти ближайшее окно сегодня' },
+        { topic: 'Уточнить стоимость лечения', title: 'Уточнить стоимость', sub: 'Опишите задачу — сориентируем по\u00A0этапам' }
+      ]
+    },
+    cafe: {
+      defaultAccent: '#E89B5B',
+      useCarPhoto: false,
+      tileTitle: 'Бронь и\u00A0заказ',
+      tileSub: 'Написать бариста / зал',
+      bookingTitle: 'Бронь и\u00A0предзаказ',
+      bookingPlaceholder: 'Время и количество гостей (необязательно)',
+      bookingNote: 'Отвечаем в\u00A0чате в\u00A0часы работы заведения',
+      negContactPlaceholder: 'Телефон для связи (необязательно)',
+      negChips: [
+        'Вкус напитка / блюда',
+        'Долгая подача',
+        'Общение персонала',
+        'Чистота в\u00A0зале',
+        'Температура заказа',
+        'Порция или цена'
+      ],
+      bookingItems: [
+        { topic: 'Забронировать столик', title: 'Забронировать стол', sub: 'Укажите время и\u00A0число гостей — закрепим место' },
+        { topic: 'Заказ с собой к точному времени', title: 'Заказ с\u00A0собой', sub: 'Приготовим кофе и\u00A0еду прямо к\u00A0вашему приходу' },
+        { topic: 'Десерты или торты на заказ', title: 'Выпечка на\u00A0заказ', sub: 'Обсудим набор к\u00A0празднику или встрече' },
+        { topic: 'Вопрос по меню и составу', title: 'Вопросы по\u00A0меню', sub: 'Альтернативное молоко, аллергены или новинки' }
+      ]
+    },
+    general: {
+      defaultAccent: '#9BC48B',
+      useCarPhoto: false,
+      tileTitle: 'Быстрая связь',
+      tileSub: 'Ответим за\u00A05\u00A0минут',
+      bookingTitle: 'Быстрая заявка',
+      bookingPlaceholder: 'Короткий комментарий (необязательно)',
+      bookingNote: 'Отвечаем ежедневно в\u00A0рабочее время',
+      negContactPlaceholder: 'Телефон для связи (необязательно)',
+      negChips: [
+        'Качество услуги',
+        'Долгое ожидание',
+        'Общение персонала',
+        'Цена не\u00A0совпала',
+        'Чистота и\u00A0сервис',
+        'Сложно связаться'
+      ],
+      bookingItems: [
+        { topic: 'Записаться на удобное время', title: 'Записаться на\u00A0визит', sub: 'Подберём ближайшее свободное окно' },
+        { topic: 'Задать вопрос менеджеру', title: 'Задать вопрос', sub: 'Поможем с\u00A0выбором и\u00A0подскажем детали' },
+        { topic: 'Уточнить стоимость услуги', title: 'Уточнить стоимость', sub: 'Расскажите задачу — быстро рассчитаем' },
+        { topic: 'Срочный или особый заказ', title: 'Срочный запрос', sub: 'Обсудим индивидуальные условия напрямую' }
+      ]
+    }
+  };
+
   var DEFAULT_BRAND = {
+    niche: 'auto',
+    accent: '#E2C185',
     name: 'KRON AUTO',
     rating: '4.9',
     status: 'Открыто',
@@ -54,6 +203,39 @@
   function normalizeTel(phone) {
     var cleaned = String(phone || '').replace(/[^\d+]/g, '');
     return cleaned ? 'tel:' + cleaned : 'tel:+78005553535';
+  }
+
+  function hexToRgba(hex, alpha) {
+    var h = String(hex || '#E2C185').replace('#', '');
+    if (h.length !== 6) h = 'E2C185';
+    var r = parseInt(h.slice(0, 2), 16);
+    var g = parseInt(h.slice(2, 4), 16);
+    var b = parseInt(h.slice(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+
+  function lightenHex(hex, amount) {
+    var h = String(hex || '#E2C185').replace('#', '');
+    if (h.length !== 6) return '#EED19A';
+    var r = Math.min(255, parseInt(h.slice(0, 2), 16) + amount);
+    var g = Math.min(255, parseInt(h.slice(2, 4), 16) + amount);
+    var b = Math.min(255, parseInt(h.slice(4, 6), 16) + amount);
+    return '#' + [r, g, b].map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+  }
+
+  function applyAccentColor(hex) {
+    var valid = /^#[0-9a-f]{6}$/i.test(hex) ? hex.toUpperCase() : '#E2C185';
+    var root = document.documentElement.style;
+    root.setProperty('--gold', valid);
+    root.setProperty('--gold-hi', lightenHex(valid, 18));
+    root.setProperty('--gold-soft', hexToRgba(valid, 0.15));
+    root.setProperty('--border-gold', hexToRgba(valid, 0.36));
+
+    $$('#accentSwatches .swatch').forEach(function (btn) {
+      var match = (btn.getAttribute('data-accent') || '').toUpperCase() === valid;
+      btn.classList.toggle('is-active', match);
+      btn.setAttribute('aria-checked', String(match));
+    });
   }
 
   function buildPrefilledChatUrl(baseUrl, message) {
@@ -142,13 +324,21 @@
     }
 
     var params = new URLSearchParams(window.location.search);
-    var keys = ['name', 'rating', 'status', 'addr', 'phone', 'ya', 'gis', 'tg', 'ig', 'tips', 'wifiName', 'wifiPass', 'bonus'];
+    var keys = ['niche', 'accent', 'name', 'rating', 'status', 'addr', 'phone', 'ya', 'gis', 'tg', 'ig', 'tips', 'wifiName', 'wifiPass', 'bonus'];
+    var urlNiche = params.get('niche');
+    var urlAccent = params.get('accent');
+
     keys.forEach(function (k) {
       var val = params.get(k);
       if (val !== null && val.trim() !== '') {
         state.brand[k] = val.trim();
       }
     });
+
+    if (!NICHES[state.brand.niche]) state.brand.niche = 'auto';
+    if (urlNiche && NICHES[urlNiche] && !urlAccent) {
+      state.brand.accent = NICHES[urlNiche].defaultAccent;
+    }
 
     var stats = safeParse(localStorage.getItem(STORAGE_STATS), null);
     if (stats && typeof stats === 'object') {
@@ -163,15 +353,63 @@
     renderStats();
   }
 
-  /* ---------- Обновление ссылок быстрой записи ---------- */
+  /* ---------- Рендер элементов, зависящих от ниши ---------- */
+  function applyNicheContent() {
+    var cfg = NICHES[state.brand.niche] || NICHES.auto;
+
+    $('#heroImg').hidden = !cfg.useCarPhoto;
+    $('#heroArt').hidden = cfg.useCarPhoto;
+
+    $('#bookingTileTitle').textContent = cfg.tileTitle;
+    $('#bookingTileSub').textContent = cfg.tileSub;
+    $('#bookingTitle').textContent = cfg.bookingTitle;
+    $('#bookCarInput').placeholder = cfg.bookingPlaceholder;
+    $('#bookingSheet .sheet__note').textContent = cfg.bookingNote;
+    $('#negContact').placeholder = cfg.negContactPlaceholder;
+
+    // Чипы причин негатива под нишу
+    var chipsBox = $('#issueChips');
+    chipsBox.innerHTML = '';
+    cfg.negChips.forEach(function (labelText) {
+      var lbl = document.createElement('label');
+      lbl.className = 'chip';
+      var inp = document.createElement('input');
+      inp.type = 'checkbox';
+      inp.value = labelText.replace(/\u00A0/g, ' ');
+      var span = document.createElement('span');
+      span.textContent = labelText;
+      lbl.appendChild(inp);
+      lbl.appendChild(span);
+      chipsBox.appendChild(lbl);
+    });
+
+    // Сценарии быстрой записи под нишу
+    var list = $('#bookList');
+    list.innerHTML = '';
+    cfg.bookingItems.forEach(function (item) {
+      var a = document.createElement('a');
+      a.className = 'book-item';
+      a.setAttribute('data-topic', item.topic);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML =
+        '<span class="book-item__text"><strong></strong><span></span></span>' +
+        '<svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+      a.querySelector('strong').textContent = item.title;
+      a.querySelector('.book-item__text span').textContent = item.sub;
+      list.appendChild(a);
+    });
+
+    updateBookingLinks();
+  }
+
   function updateBookingLinks() {
-    var car = ($('#bookCarInput') ? $('#bookCarInput').value.trim() : '');
+    var extra = ($('#bookCarInput') ? $('#bookCarInput').value.trim() : '');
     var b = state.brand;
     $$('#bookList .book-item').forEach(function (link) {
-      var topic = link.getAttribute('data-topic') || 'Запись в сервис';
-      var msg = 'Здравствуйте! Хочу записаться в ' + b.name + ': ' + topic + '.';
-      if (car) msg += ' Авто / VIN: ' + car + '.';
-      msg += ' Подскажите ближайшие свободные окна.';
+      var topic = link.getAttribute('data-topic') || 'Обращение';
+      var msg = 'Здравствуйте! Пишу в «' + b.name + '»: ' + topic + '.';
+      if (extra) msg += ' Детали: ' + extra + '.';
       link.href = buildPrefilledChatUrl(b.tg, msg);
     });
   }
@@ -180,6 +418,9 @@
   function applyBrand() {
     var b = state.brand;
     document.title = b.name + ' — сервисная карта';
+
+    applyAccentColor(b.accent);
+    applyNicheContent();
 
     $$('[data-bind="name"]').forEach(function (el) { el.textContent = b.name; });
     $$('[data-bind="rating"]').forEach(function (el) { el.textContent = b.rating; });
@@ -202,6 +443,7 @@
       $('#bonusBox').hidden = true;
     }
 
+    $('#bNiche').value = b.niche;
     $('#bName').value = b.name;
     $('#bRating').value = b.rating;
     $('#bAddr').value = b.addr;
@@ -216,7 +458,6 @@
     $('#bTips').value = b.tips;
     $('#bBonus').value = b.bonus;
 
-    updateBookingLinks();
     renderQR();
     renderStats();
   }
@@ -301,7 +542,6 @@
       });
     });
 
-    // Право выбора для юридической чистоты и правил Яндекс/2ГИС
     $('#goMapsAnyway').addEventListener('click', function () {
       $('#posSheetTitle').textContent = 'Оставить отзыв на\u00A0картах';
       $('#branchNeg').hidden = true;
@@ -328,11 +568,11 @@
   function buildNegMsg(score, issues, comment, contact) {
     return [
       'СРОЧНЫЙ СИГНАЛ / СЛУЖБА ЗАБОТЫ',
-      'Сервис: ' + state.brand.name + ' (' + state.brand.addr + ')',
+      'Заведение: ' + state.brand.name + ' (' + state.brand.addr + ')',
       'Оценка клиента: ' + score + ' из 5',
       'Причины: ' + (issues.length ? issues.join(', ') : 'не выбраны'),
       'Комментарий: ' + (comment || 'без текста'),
-      'Контакт / авто: ' + (contact || 'анонимно'),
+      'Контакт: ' + (contact || 'анонимно'),
       'Время: ' + formatTimeNow()
     ].join('\n');
   }
@@ -442,7 +682,7 @@
     var s = state.stats;
     return [
       'ЕЖЕНЕДЕЛЬНЫЙ ОТЧЁТ / СЛУЖБА ЗАБОТЫ',
-      'Сервис: ' + state.brand.name + ' (' + state.brand.addr + ')',
+      'Заведение: ' + state.brand.name + ' (' + state.brand.addr + ')',
       '',
       'Открытий NFC / QR-карты: ' + s.views,
       'Высоких оценок (4–5): ' + s.pos,
@@ -476,6 +716,7 @@
     $('#openBookingBtn').addEventListener('click', function () {
       updateBookingLinks();
       bookingSheet.showModal();
+      bookingSheet.focus();
     });
 
     $('#bookCarInput').addEventListener('input', updateBookingLinks);
@@ -496,6 +737,7 @@
       switchTab(tabName || 'tg');
       renderStats();
       ownerSheet.showModal();
+      ownerSheet.focus();
     }
 
     $('#openOwnerBtn').addEventListener('click', function () { openOwner('tg'); });
@@ -506,6 +748,27 @@
 
     $$('#ownerSheet .tab').forEach(function (t) {
       t.addEventListener('click', function () { switchTab(t.getAttribute('data-tab')); });
+    });
+
+    // Живой переключатель ниши и цвета акцента прямо внутри формы
+    $('#bNiche').addEventListener('change', function () {
+      var n = $('#bNiche').value;
+      if (NICHES[n]) {
+        state.brand.niche = n;
+        state.brand.accent = NICHES[n].defaultAccent;
+        applyAccentColor(state.brand.accent);
+        applyNicheContent();
+      }
+    });
+
+    $$('#accentSwatches .swatch').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var col = btn.getAttribute('data-accent');
+        if (col) {
+          state.brand.accent = col;
+          applyAccentColor(col);
+        }
+      });
     });
 
     var tgStatus = $('#tgConfigStatus');
@@ -527,7 +790,7 @@
         return;
       }
       showStatus(tgStatus, 'Отправляем тест...');
-      var testText = 'ТЕСТ ПОДКЛЮЧЕНИЯ\nСервис: ' + state.brand.name + '\nУведомления работают.\nВремя: ' + formatTimeNow();
+      var testText = 'ТЕСТ ПОДКЛЮЧЕНИЯ\nЗаведение: ' + state.brand.name + '\nУведомления работают.\nВремя: ' + formatTimeNow();
       sendTelegram(testText).then(function (res) {
         if (res.sent) {
           try { localStorage.setItem(STORAGE_TG, JSON.stringify(state.tg)); } catch (err) {}
@@ -541,7 +804,10 @@
     var brandStatus = $('#brandStatus');
     $('#brandForm').addEventListener('submit', function (e) {
       e.preventDefault();
+      var chosenNiche = $('#bNiche').value;
       var next = {
+        niche: NICHES[chosenNiche] ? chosenNiche : 'auto',
+        accent: state.brand.accent || DEFAULT_BRAND.accent,
         name: $('#bName').value.trim() || DEFAULT_BRAND.name,
         rating: $('#bRating').value.trim() || DEFAULT_BRAND.rating,
         addr: $('#bAddr').value.trim() || DEFAULT_BRAND.addr,
