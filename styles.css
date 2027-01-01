@@ -58,9 +58,17 @@ button, input, textarea {
   -webkit-tap-highlight-color: transparent;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
+}
+
+.sheet:focus {
+  outline: none;
 }
 
 /* ---------- Студийный фон на десктопе и 3440×1440 ---------- */

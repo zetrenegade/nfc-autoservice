@@ -274,6 +274,7 @@
 
     if (openModal && !fbSheet.open) {
       fbSheet.showModal();
+      fbSheet.focus();
     }
   }
 
