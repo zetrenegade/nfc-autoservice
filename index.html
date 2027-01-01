@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>КРОН ТЕХЦЕНТР — цифровая сервисная карта</title>
+<meta name="description" content="Цифровая сервисная карта автосервиса: быстрая оценка визита, прямая связь с директором, гостевой Wi-Fi и быстрая запись.">
+<meta name="theme-color" content="#131416">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ ТЕЛЕМЕТРИИ -->
+  <header class="topbar rise" data-d="60" id="top">
+    <a class="brand" href="#top" aria-label="На главную">
+      <span class="brand__tag" aria-hidden="true">01</span>
+      <span class="brand__text">
+        <span class="brand__name" data-bind="name">КРОН</span>
+        <span class="brand__sub" data-bind="sub">ТЕХЦЕНТР</span>
+      </span>
+    </a>
+
+    <div class="topbar__info">
+      <span data-bind="addr">ул.&nbsp;Промышленная, 18</span>
+      <span class="slash" aria-hidden="true">/</span>
+      <span data-bind="hours">09:00–21:00</span>
+    </div>
+
+    <div class="topbar__right">
+      <div class="rating-chip" aria-label="Средний рейтинг сервиса 4.9">
+        <svg class="dot-grid" viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="1" y="1" width="4" height="4"/>
+          <rect x="8" y="1" width="4" height="4"/>
+          <rect x="15" y="1" width="4" height="4"/>
+          <rect x="1" y="8" width="4" height="4"/>
+          <rect x="8" y="8" width="4" height="4" class="dot-grid__acc"/>
+          <rect x="15" y="8" width="4" height="4"/>
+          <rect x="1" y="15" width="4" height="4"/>
+          <rect x="8" y="15" width="4" height="4"/>
+          <rect x="15" y="15" width="4" height="4"/>
+        </svg>
+        <strong class="rating-chip__val">4.9</strong>
+        <span class="rating-chip__lbl">Карты</span>
+      </div>
+
+      <button class="ctrl-btn" type="button" id="openOwnerTop" aria-label="Панель владельца и настройка Telegram">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 17h16"/>
+          <circle cx="9" cy="7" r="2.5"/>
+          <circle cx="15" cy="17" r="2.5"/>
+        </svg>
+        <span class="ctrl-btn__text">Демо / Telegram</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ ПУЛЬТ МИНИ-ПРИЛОЖЕНИЯ (2 колонки на десктопе/3440px, нативный поток на смартфоне) -->
+  <main class="console">
+
+    <!-- ЛЕВАЯ КОЛОНКА: Интерактивная служба заботы (Умный фильтр 1–5) -->
+    <section class="deck deck--primary" id="feedback" aria-label="Оценка визита и служба заботы">
+
+      <div class="hero-card rise" data-d="140">
+        <div class="index-row">
+          <div class="index-mark">
+            <span class="index-mark__num">01</span>
+            <svg class="crosshair" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg>
+            <span class="micro">Служба заботы о&nbsp;клиентах</span>
+          </div>
+          <span class="status-tag">NFC / QR КАРТА</span>
+        </div>
+
+        <h1 class="hero-title">Как прошёл<br><em>ваш визит?</em></h1>
+        <p class="hero-lead">Выберите оценку от&nbsp;1&nbsp;до&nbsp;5&nbsp;— займёт 10&nbsp;секунд. Замечания сразу уйдут директору в&nbsp;Telegram.</p>
+
+        <!-- Тактильная шкала 1–5 -->
+        <div class="rate-console">
+          <div class="rate-console__top">
+            <span class="micro">Выберите оценку</span>
+            <span class="rate-console__hint" id="heroRateHint" aria-live="polite">Нажмите на&nbsp;цифру</span>
+          </div>
+
+          <div class="stars" id="heroStars" role="radiogroup" aria-label="Оценка визита от 1 до 5">
+            <button class="star" type="button" role="radio" aria-checked="false" data-value="1" aria-label="1 из 5 — очень плохо">
+              <span class="star__top">
+                <svg class="star__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.68 5.43 5.99.87-4.33 4.22 1.02 5.97L12 16.87l-5.36 2.82 1.02-5.97L3.33 9.5l5.99-.87L12 3.2z"/></svg>
+              </span>
+              <span class="star__num">01</span>
+            </button>
+            <button class="star" type="button" role="radio" aria-checked="false" data-value="2" aria-label="2 из 5 — есть замечания">
+              <span class="star__top">
+                <svg class="star__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.68 5.43 5.99.87-4.33 4.22 1.02 5.97L12 16.87l-5.36 2.82 1.02-5.97L3.33 9.5l5.99-.87L12 3.2z"/></svg>
+              </span>
+              <span class="star__num">02</span>
+            </button>
+            <button class="star" type="button" role="radio" aria-checked="false" data-value="3" aria-label="3 из 5 — можно лучше">
+              <span class="star__top">
+                <svg class="star__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.68 5.43 5.99.87-4.33 4.22 1.02 5.97L12 16.87l-5.36 2.82 1.02-5.97L3.33 9.5l5.99-.87L12 3.2z"/></svg>
+              </span>
+              <span class="star__num">03</span>
+            </button>
+            <button class="star" type="button" role="radio" aria-checked="false" data-value="4" aria-label="4 из 5 — хорошо">
+              <span class="star__top">
+                <svg class="star__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.68 5.43 5.99.87-4.33 4.22 1.02 5.97L12 16.87l-5.36 2.82 1.02-5.97L3.33 9.5l5.99-.87L12 3.2z"/></svg>
+              </span>
+              <span class="star__num">04</span>
+            </button>
+            <button class="star" type="button" role="radio" aria-checked="false" data-value="5" aria-label="5 из 5 — отлично">
+              <span class="star__top">
+                <svg class="star__svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.68 5.43 5.99.87-4.33 4.22 1.02 5.97L12 16.87l-5.36 2.82 1.02-5.97L3.33 9.5l5.99-.87L12 3.2z"/></svg>
+              </span>
+              <span class="star__num">05</span>
+            </button>
+          </div>
+
+          <p class="reassure">Без регистрации / Ответ руководителя в&nbsp;течение 15&nbsp;минут</p>
+        </div>
+      </div>
+
+      <!-- АКТИВНАЯ ЗОНА УМНОГО ФИЛЬТРА (переключается мгновенно на месте) -->
+      <div class="router-slot rise" data-d="240" id="routerSlot">
+
+        <!-- Состояние 0: краткая подсказка маршрутизации -->
+        <div class="stage is-active" id="stageIdle" data-stage="idle">
+          <div class="sheet sheet--dark">
+            <div class="idle-grid">
+              <div class="idle-cell">
+                <span class="idle-cell__code">1–3</span>
+                <div>
+                  <strong class="idle-cell__title">Прямой канал директору</strong>
+                  <p class="idle-cell__desc">Если что-то пошло не&nbsp;так — решим вопрос за&nbsp;15&nbsp;минут напрямую в&nbsp;Telegram.</p>
+                </div>
+              </div>
+              <div class="idle-cell">
+                <span class="idle-cell__code idle-cell__code--acc">4–5</span>
+                <div>
+                  <strong class="idle-cell__title">Отзыв на&nbsp;картах + бонус</strong>
+                  <p class="idle-cell__desc">Быстрый переход на&nbsp;Яндекс.Карты и&nbsp;2ГИС и&nbsp;скидка 500&nbsp;₽ на&nbsp;следующий визит.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ветка A: 1–3 звезды (Контрастный светлый бетонный бланк -> Telegram директору) -->
+        <div class="stage" id="stageNeg" data-stage="negative" hidden>
+          <div class="sheet sheet--paper">
+            <div class="sheet__bar">
+              <div class="score-badge">
+                <span class="score-badge__val" id="negScoreVal">02 / 05</span>
+                <span class="score-badge__lbl">Прямой сигнал руководителю</span>
+              </div>
+              <div class="rerate" role="group" aria-label="Изменить оценку">
+                <button class="rerate__btn" type="button" data-pick="1">1</button>
+                <button class="rerate__btn" type="button" data-pick="2">2</button>
+                <button class="rerate__btn" type="button" data-pick="3">3</button>
+                <button class="rerate__btn" type="button" data-pick="4">4</button>
+                <button class="rerate__btn" type="button" data-pick="5">5</button>
+              </div>
+            </div>
+
+            <div class="sheet__body">
+              <h2 class="h2 h2--ink">Что пошло<br><em>не&nbsp;так?</em></h2>
+              <p class="paper-copy">Сообщение уйдёт лично директору в&nbsp;Telegram. Мы&nbsp;разберём ситуацию и&nbsp;исправим недочёт.</p>
+
+              <form class="neg-form" id="negForm" novalidate>
+                <fieldset class="field-group">
+                  <legend class="micro micro--ink">Отметьте причину (можно несколько)</legend>
+                  <div class="chips" id="issueChips">
+                    <label class="chip">
+                      <input type="checkbox" name="issue" value="Задержали выдачу">
+                      <span>Задержали выдачу</span>
+                    </label>
+                    <label class="chip">
+                      <input type="checkbox" name="issue" value="Качество работ">
+                      <span>Качество работ</span>
+                    </label>
+                    <label class="chip">
+                      <input type="checkbox" name="issue" value="Цена выше расчёта">
+                      <span>Цена выше расчёта</span>
+                    </label>
+                    <label class="chip">
+                      <input type="checkbox" name="issue" value="Общение приёмщика">
+                      <span>Общение приёмщика</span>
+                    </label>
+                    <label class="chip">
+                      <input type="checkbox" name="issue" value="Чистота в салоне">
+                      <span>Чистота в&nbsp;салоне</span>
+                    </label>
+                    <label class="chip">
+                      <input type="checkbox" name="issue" value="Долгое ожидание">
+                      <span>Долгое ожидание</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label class="field__label field__label--ink" for="negComment">Комментарий для руководителя</label>
+                  <textarea class="input input--paper input--area" id="negComment" name="comment" rows="3" placeholder="Коротко опишите ситуацию — можно указать номер заказ-наряда или имя мастера"></textarea>
+                </div>
+
+                <div class="field">
+                  <label class="field__label field__label--ink" for="negContact">Телефон или госномер (необязательно)</label>
+                  <input class="input input--paper" id="negContact" name="contact" type="text" autocomplete="tel" placeholder="+7 999 000-00-00 / А777АА">
+                </div>
+
+                <p class="form-err" id="negError" role="alert" hidden></p>
+
+                <div class="form-foot">
+                  <button class="btn btn--accent" type="submit" id="negSubmit">
+                    <span class="btn__fill"></span>
+                    <span class="btn__label" id="negSubmitLabel">Отправить директору</span>
+                    <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </button>
+                  <p class="reassure reassure--ink">Уйдёт в&nbsp;Telegram за&nbsp;1&nbsp;секунду / Конфиденциально</p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ветка A2: Подтверждение + превью Telegram владельца -->
+        <div class="stage" id="stageSent" data-stage="sent" hidden>
+          <div class="sheet sheet--paper">
+            <div class="sheet__body">
+              <div class="sent__head">
+                <div class="sent__mark" aria-hidden="true">
+                  <svg class="ico ico--lg" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </div>
+                <div>
+                  <span class="micro micro--ink" id="sentDeliveryBadge">Доставлено руководителю</span>
+                  <h2 class="h2 h2--ink">Сигнал уже<br><em>в&nbsp;работе</em></h2>
+                </div>
+              </div>
+
+              <p class="paper-copy sent__copy">Руководитель сервиса уже получил ваше сообщение. Покажите этот экран приёмщику — сделаем бесплатную проверку техжидкостей или кофе за&nbsp;счёт сервиса.</p>
+
+              <div class="tg-preview" aria-label="Превью уведомления владельца в Telegram">
+                <div class="tg-preview__top">
+                  <span class="micro">Уведомление владельца в&nbsp;Telegram</span>
+                  <span class="tg-preview__mode" id="tgModeTag">Демо-превью</span>
+                </div>
+                <pre class="tg-preview__msg" id="tgPreviewText"></pre>
+              </div>
+
+              <div class="sent__actions">
+                <button class="btn btn--dark btn--sm" type="button" id="resetFilterBtn">
+                  <span class="btn__fill"></span>
+                  <span class="btn__label">Проверить другую оценку</span>
+                </button>
+                <button class="btn btn--accent btn--sm" type="button" id="openTgConfigBtn">
+                  <span class="btn__fill"></span>
+                  <span class="btn__label">Подключить свой Telegram-бот</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ветка B: 4–5 звёзд (Контрастный светлый бланк -> Яндекс.Карты и 2ГИС) -->
+        <div class="stage" id="stagePos" data-stage="positive" hidden>
+          <div class="sheet sheet--paper sheet--pos">
+            <div class="sheet__bar">
+              <div class="score-badge">
+                <span class="score-badge__val score-badge__val--acc" id="posScoreVal">05 / 05</span>
+                <span class="score-badge__lbl">Высокая оценка визита</span>
+              </div>
+              <div class="rerate" role="group" aria-label="Изменить оценку">
+                <button class="rerate__btn" type="button" data-pick="1">1</button>
+                <button class="rerate__btn" type="button" data-pick="2">2</button>
+                <button class="rerate__btn" type="button" data-pick="3">3</button>
+                <button class="rerate__btn" type="button" data-pick="4">4</button>
+                <button class="rerate__btn" type="button" data-pick="5">5</button>
+              </div>
+            </div>
+
+            <div class="sheet__body">
+              <h2 class="h2 h2--ink">Благодарим<br><em>за&nbsp;оценку</em></h2>
+              <p class="paper-copy">Пара честных слов на&nbsp;карте помогает другим автовладельцам найти проверенный сервис. Выберите удобную площадку:</p>
+
+              <div class="map-actions">
+                <a class="btn btn--accent map-btn" id="yandexLink" href="https://yandex.ru/maps/" target="_blank" rel="noopener noreferrer">
+                  <span class="btn__fill"></span>
+                  <span class="btn__label">Написать на&nbsp;Яндекс.Картах</span>
+                  <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+
+                <a class="btn btn--dark map-btn" id="gisLink" href="https://2gis.ru/" target="_blank" rel="noopener noreferrer">
+                  <span class="btn__fill"></span>
+                  <span class="btn__label">Написать отзыв в&nbsp;2ГИС</span>
+                  <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+
+              <div class="bonus-strip">
+                <span class="micro micro--ink">Бонус за&nbsp;отзыв</span>
+                <p class="paper-copy">Покажите опубликованный отзыв приёмщику — подарим долив омывающей жидкости или скидку <strong>500&nbsp;₽</strong> на&nbsp;следующий визит.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ПРАВАЯ КОЛОНКА: Модули мини-приложения (Гостевой Wi-Fi + Связь и услуги + Телеметрия) -->
+    <aside class="deck deck--side" aria-label="Гостевой Wi-Fi и быстрые действия">
+
+      <!-- МОДУЛЬ 02: Гостевой Wi-Fi (Контрастная светлая бетонная карточка) -->
+      <section class="wifi-panel rise" data-d="200" id="wifi" aria-label="Гостевой Wi-Fi">
+        <div class="index-row index-row--ink">
+          <div class="index-mark">
+            <span class="index-mark__num index-mark__num--ink">02</span>
+            <svg class="crosshair crosshair--ink" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg>
+            <span class="micro micro--ink">Гостевой Wi-Fi</span>
+          </div>
+          <svg class="ico ico--ink" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 9.5a11 11 0 0 1 15 0M7.8 13a6.5 6.5 0 0 1 8.4 0M11 16.5a1.5 1.5 0 0 1 2 0"/>
+            <circle cx="12" cy="19" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <dl class="wifi-dl">
+          <div class="wifi-row">
+            <dt class="micro micro--ink">Сеть</dt>
+            <dd class="wifi-val" data-bind="wifiName">KRON_GUEST_5G</dd>
+          </div>
+          <div class="wifi-row">
+            <dt class="micro micro--ink">Пароль</dt>
+            <dd class="wifi-val wifi-val--pass" id="wifiPassVal" data-bind="wifiPass">kron2027</dd>
+          </div>
+        </dl>
+
+        <button class="btn btn--dark wifi-btn" type="button" id="copyWifiBtn">
+          <span class="btn__fill"></span>
+          <span class="copy-ico" aria-hidden="true">
+            <svg class="copy-ico__svg copy-ico__svg--copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11"/><path d="M5 15H4V4h11v1"/></svg>
+            <svg class="copy-ico__svg copy-ico__svg--done" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <span class="btn__label" id="copyWifiLabel">Скопировать пароль Wi-Fi</span>
+        </button>
+        <p class="reassure reassure--ink" id="wifiStatus" aria-live="polite">Без СМС-кодов / Работает в&nbsp;зоне ожидания</p>
+      </section>
+
+      <!-- МОДУЛЬ 03: Быстрые действия сервиса -->
+      <section class="hub-panel rise" data-d="300" id="links" aria-label="Связь и услуги сервиса">
+        <div class="index-row">
+          <div class="index-mark">
+            <span class="index-mark__num">03</span>
+            <svg class="crosshair" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg>
+            <span class="micro">Связь и&nbsp;услуги</span>
+          </div>
+        </div>
+
+        <ul class="hub-list">
+          <li class="hub-item">
+            <a class="hub-link" id="tgDirectLink" href="https://t.me/telegram" target="_blank" rel="noopener noreferrer">
+              <span class="hub-num">01</span>
+              <span class="hub-info">
+                <strong class="hub-title">Записаться в&nbsp;Telegram</strong>
+                <span class="hub-desc">Чат с&nbsp;приёмщиком и&nbsp;расчёт по&nbsp;VIN</span>
+              </span>
+              <svg class="hub-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </li>
+
+          <li class="hub-item">
+            <button class="hub-link" type="button" id="openPriceBtn">
+              <span class="hub-num">02</span>
+              <span class="hub-info">
+                <strong class="hub-title">Прайс-лист и&nbsp;регламент ТО</strong>
+                <span class="hub-desc">Диагностика, замена масла, шиномонтаж</span>
+              </span>
+              <svg class="hub-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </li>
+
+          <li class="hub-item">
+            <a class="hub-link" id="tipsLink" href="https://netmonet.co/" target="_blank" rel="noopener noreferrer">
+              <span class="hub-num">03</span>
+              <span class="hub-info">
+                <strong class="hub-title">Оставить чаевые мастеру</strong>
+                <span class="hub-desc">Перевод по&nbsp;СБП без комиссии механику</span>
+              </span>
+              <svg class="hub-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </li>
+
+          <li class="hub-item">
+            <a class="hub-link" id="phoneLink" href="tel:+78005553535">
+              <span class="hub-num">04</span>
+              <span class="hub-info">
+                <strong class="hub-title">Позвонить на&nbsp;приёмку</strong>
+                <span class="hub-desc"><span data-bind="phone">+7 (800) 555-35-35</span> / <span data-bind="hoursInline">Ежедневно 09:00–21:00</span></span>
+              </span>
+              <svg class="hub-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- МОДУЛЬ ТЕЛЕМЕТРИИ -->
+      <div class="telemetry-strip rise" data-d="380" aria-label="Показатели сервиса">
+        <div class="tele-cell">
+          <strong class="tele-cell__val">15&nbsp;мин</strong>
+          <span class="micro">Реакция директора</span>
+        </div>
+        <div class="tele-cell tele-cell--acc">
+          <strong class="tele-cell__val">500&nbsp;₽</strong>
+          <span class="micro micro--light">Бонус за&nbsp;отзыв</span>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="foot">
+    <div class="foot__left">
+      <strong class="foot__brand" data-bind="nameFooter">КРОН ТЕХЦЕНТР</strong>
+      <span class="slash" aria-hidden="true">/</span>
+      <span data-bind="addrFooter">ул.&nbsp;Промышленная, 18</span>
+      <span class="slash" aria-hidden="true">/</span>
+      <span data-bind="hoursFooter">09:00–21:00</span>
+    </div>
+    <button class="foot__cfg" type="button" id="openOwnerFoot">
+      <span>Панель владельца / Собрать демку под другой сервис</span>
+      <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </button>
+  </footer>
+
+</div>
+
+<!-- МОДАЛКА 1: Прайс-лист -->
+<dialog class="modal" id="priceDialog" aria-labelledby="priceTitle">
+  <div class="modal__head">
+    <div>
+      <span class="micro">Ориентировочная стоимость</span>
+      <h2 class="modal__title" id="priceTitle">Прайс-лист сервиса</h2>
+    </div>
+    <button class="modal__close" type="button" data-close aria-label="Закрыть прайс-лист">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="modal__body">
+    <ul class="price-list">
+      <li><span>Компьютерная диагностика OBD-II</span><b>1&nbsp;500&nbsp;₽</b></li>
+      <li><span>Плановое ТО (масло + 3 фильтра)</span><b>от&nbsp;3&nbsp;200&nbsp;₽</b></li>
+      <li><span>Диагностика ходовой на&nbsp;подъёмнике</span><b>1&nbsp;200&nbsp;₽</b></li>
+      <li><span>Замена тормозных колодок (ось)</span><b>от&nbsp;2&nbsp;000&nbsp;₽</b></li>
+      <li><span>Сход-развал 3D (две оси)</span><b>3&nbsp;500&nbsp;₽</b></li>
+      <li><span>Сезонный шиномонтаж R16–R20</span><b>от&nbsp;2&nbsp;800&nbsp;₽</b></li>
+    </ul>
+    <p class="reassure">Точный расчёт с&nbsp;учётом запчастей мастер-приёмщик назовёт в&nbsp;чате за&nbsp;5&nbsp;минут.</p>
+  </div>
+</dialog>
+
+<!-- МОДАЛКА 2: Панель владельца (Telegram + Генератор ссылки под любой сервис + Живой отчёт) -->
+<dialog class="modal modal--wide" id="ownerDialog" aria-labelledby="ownerTitle">
+  <div class="modal__head">
+    <div>
+      <span class="micro">Режим презентации и&nbsp;настройки</span>
+      <h2 class="modal__title" id="ownerTitle">Панель владельца</h2>
+    </div>
+    <button class="modal__close" type="button" data-close aria-label="Закрыть панель владельца">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="modal__tabs" role="tablist" aria-label="Разделы панели владельца">
+    <button class="tab" type="button" role="tab" aria-selected="true" data-tab="tg">Telegram-бот</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="brand">Демка под сервис</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="report">Отчёт владельца</button>
+  </div>
+
+  <div class="modal__body">
+
+    <!-- Вкладка 1: Подключение реального Telegram -->
+    <div class="tabpanel" data-panel="tg">
+      <p class="body-copy">Подключите своего Telegram-бота, чтобы жалобы (1–3&nbsp;звезды) мгновенно приходили на&nbsp;ваш телефон прямо во&nbsp;время показа владельцу. Токен хранится только локально в&nbsp;вашем браузере.</p>
+
+      <form class="cfg-form" id="tgConfigForm">
+        <div class="field">
+          <label class="field__label" for="cfgBotToken">Telegram Bot Token</label>
+          <input class="input" id="cfgBotToken" type="password" autocomplete="off" placeholder="123456789:AAH...">
+        </div>
+        <div class="field">
+          <label class="field__label" for="cfgChatId">Chat ID получателя</label>
+          <input class="input" id="cfgChatId" type="text" autocomplete="off" placeholder="Например: 412890123">
+        </div>
+
+        <p class="cfg-status" id="tgConfigStatus" role="status" aria-live="polite" hidden></p>
+
+        <div class="cfg-actions">
+          <button class="btn btn--accent btn--sm" type="submit">
+            <span class="btn__fill"></span>
+            <span class="btn__label">Сохранить подключение</span>
+          </button>
+          <button class="btn btn--ghost btn--sm" type="button" id="testTgBtn">
+            <span class="btn__fill"></span>
+            <span class="btn__label">Отправить тест в&nbsp;Telegram</span>
+          </button>
+        </div>
+      </form>
+
+      <details class="guide">
+        <summary>Как получить Bot Token и&nbsp;Chat ID за&nbsp;60&nbsp;секунд</summary>
+        <ol class="guide__steps">
+          <li>Откройте в&nbsp;Telegram <strong>@BotFather</strong>, отправьте <code>/newbot</code>, придумайте имя и&nbsp;скопируйте выданный токен.</li>
+          <li>Найдите созданного бота и&nbsp;нажмите <strong>Запустить (Start)</strong> — без этого бот не&nbsp;сможет вам писать.</li>
+          <li>Откройте <strong>@userinfobot</strong> (или <strong>@getmyid_bot</strong>) — он&nbsp;сразу пришлёт ваш числовой <code>Chat ID</code>.</li>
+        </ol>
+      </details>
+    </div>
+
+    <!-- Вкладка 2: Генератор персональной ссылки под любой сервис -->
+    <div class="tabpanel" data-panel="brand" hidden>
+      <p class="body-copy">Вбейте данные любого реального автосервиса из&nbsp;2ГИС или Яндекс.Карт — пульт мгновенно перестроится под него, а&nbsp;персональная ссылка скопируется для отправки в&nbsp;WhatsApp или Telegram.</p>
+
+      <form class="cfg-form" id="brandForm">
+        <div class="cfg-grid">
+          <div class="field">
+            <label class="field__label" for="bName">Название сервиса</label>
+            <input class="input" id="bName" type="text" placeholder="КРОН">
+          </div>
+          <div class="field">
+            <label class="field__label" for="bSub">Подпись рядом</label>
+            <input class="input" id="bSub" type="text" placeholder="ТЕХЦЕНТР">
+          </div>
+        </div>
+
+        <div class="cfg-grid">
+          <div class="field">
+            <label class="field__label" for="bAddr">Адрес</label>
+            <input class="input" id="bAddr" type="text" placeholder="ул. Промышленная, 18">
+          </div>
+          <div class="field">
+            <label class="field__label" for="bHours">Часы работы</label>
+            <input class="input" id="bHours" type="text" placeholder="09:00–21:00">
+          </div>
+        </div>
+
+        <div class="cfg-grid">
+          <div class="field">
+            <label class="field__label" for="bYa">Ссылка на&nbsp;Яндекс.Карты</label>
+            <input class="input" id="bYa" type="url" placeholder="https://yandex.ru/maps/...">
+          </div>
+          <div class="field">
+            <label class="field__label" for="bGis">Ссылка на&nbsp;2ГИС</label>
+            <input class="input" id="bGis" type="url" placeholder="https://2gis.ru/...">
+          </div>
+        </div>
+
+        <div class="cfg-grid">
+          <div class="field">
+            <label class="field__label" for="bWifi">Название Wi-Fi</label>
+            <input class="input" id="bWifi" type="text" placeholder="KRON_GUEST_5G">
+          </div>
+          <div class="field">
+            <label class="field__label" for="bPass">Пароль Wi-Fi</label>
+            <input class="input" id="bPass" type="text" placeholder="kron2027">
+          </div>
+        </div>
+
+        <div class="cfg-grid">
+          <div class="field">
+            <label class="field__label" for="bPhone">Телефон</label>
+            <input class="input" id="bPhone" type="text" placeholder="+7 (800) 555-35-35">
+          </div>
+          <div class="field">
+            <label class="field__label" for="bTg">Telegram сервиса (ссылка)</label>
+            <input class="input" id="bTg" type="url" placeholder="https://t.me/...">
+          </div>
+        </div>
+
+        <p class="cfg-status" id="brandStatus" role="status" aria-live="polite" hidden></p>
+
+        <div class="cfg-actions">
+          <button class="btn btn--accent btn--sm" type="submit">
+            <span class="btn__fill"></span>
+            <span class="btn__label">Применить и&nbsp;скопировать ссылку</span>
+          </button>
+          <button class="btn btn--ghost btn--sm" type="button" id="resetBrandBtn">
+            <span class="btn__fill"></span>
+            <span class="btn__label">Сбросить на&nbsp;КРОН</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Вкладка 3: Еженедельный отчёт владельца -->
+    <div class="tabpanel" data-panel="report" hidden>
+      <p class="body-copy">Цифры обновляются в&nbsp;реальном времени по&nbsp;кликам на&nbsp;этом пульте — удобно показывать владельцу, за&nbsp;что он&nbsp;платит ежемесячную подписку.</p>
+
+      <dl class="stats-grid">
+        <div class="stat-cell">
+          <dt class="micro">Открытий карты</dt>
+          <dd class="stat-cell__num" id="statViews">1</dd>
+        </div>
+        <div class="stat-cell">
+          <dt class="micro">Оценок 4–5</dt>
+          <dd class="stat-cell__num" id="statPos">0</dd>
+        </div>
+        <div class="stat-cell">
+          <dt class="micro">Переходов на&nbsp;карты</dt>
+          <dd class="stat-cell__num" id="statMaps">0</dd>
+        </div>
+        <div class="stat-cell">
+          <dt class="micro">Перехвачено негатива</dt>
+          <dd class="stat-cell__num stat-cell__num--acc" id="statNeg">0</dd>
+        </div>
+      </dl>
+
+      <div class="tg-preview">
+        <div class="tg-preview__top">
+          <span class="micro">Воскресный отчёт в&nbsp;Telegram</span>
+        </div>
+        <pre class="tg-preview__msg" id="weeklyReportText"></pre>
+      </div>
+
+      <p class="cfg-status" id="reportStatus" role="status" aria-live="polite" hidden></p>
+
+      <div class="cfg-actions">
+        <button class="btn btn--accent btn--sm" type="button" id="sendReportBtn">
+          <span class="btn__fill"></span>
+          <span class="btn__label">Отправить отчёт в&nbsp;Telegram</span>
+        </button>
+        <button class="btn btn--ghost btn--sm" type="button" id="resetStatsBtn">
+          <span class="btn__fill"></span>
+          <span class="btn__label">Обнулить счётчики</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
